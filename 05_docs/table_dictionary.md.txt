@@ -1,0 +1,18 @@
+Bu dosya, crm_project veritabanındaki temel tabloların ve kritik sütunların ne anlama geldiğini açıklayan kurumsal veri sözlüğüdür.
+
+### 1. users Tablosu (Sistem Personelleri)
+- `user_id`: Birincil anahtar (Kullanıcının benzersiz ID numarası)
+- `username`: Personelin adı soyadı (Örn: Rachel Green)
+- `email`: Personelin benzersiz e-posta adresi (Unique & @ format kontrollü)
+- `is_active`: Personelin aktiflik durumu (1: Aktif, 0: Pasif)
+
+### 2. products Tablosu (Ürün Kataloğu)
+- `product_id`: Birincil anahtar (Ürünün benzersiz ID numarası)
+- `productname`: Ürünün adı (Örn: Central Perk Special Coffee)
+- `product_price`: Ürünün birim fiyatı (Negatif olamaz - CHECK kısıtlı)
+- `stock_quantity`: Depodaki güncel stok adedi (Negatif olamaz - CHECK kısıtlı)
+
+### 3. customers Tablosu (Müşteri Şirketler)
+- `customer_id`: Birincil anahtar (Müşterinin benzersiz ID numarası)
+- `company_name`: Şirket adı (Örn: Central Perk Coffee & Co)
+- `tax_no`: Şirketin 11 haneli benzersiz vergi numarası (Unique kısıtlı)

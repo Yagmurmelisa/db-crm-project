@@ -1,0 +1,27 @@
+# Veritabanı Kurulum ve Hazırlık Kılavuzu (Setup Guide)
+
+Bu kılavuz, `crm_project` veritabanı sisteminin MySQL Server üzerinde sıfırdan ve hatasız bir şekilde ayağa kaldırılması için gereken teknik adımları içerir.
+
+## 1. Çevre Ayarları (Environment Settings)
+Projeyi çalıştırmadan önce MySQL sunucunuzun açık olduğundan ve harici script çalıştırma yetkilerinin tanımlandığından emin olunuz. Büyük veri seti testleri (`sp_generate_bulk_data`) yapılacağı için `max_allowed_packet` boyutunun en az 64MB olması önerilir.
+
+## 2. Veritabanı Oluşturma (Initialization)
+Herhangi bir şema yüklemesi yapmadan önce aşağıdaki komut ile boş veritabanını oluşturunuz:
+
+```sql
+CREATE DATABASE IF NOT EXISTS crm_project 
+CHARACTER SET utf8mb4 
+COLLATE utf8mb4_unicode_ci; 
+
+# Execution Order
+01_schema/001_create_tables.sql -> Tablolar ve ana kısıtlamalar.
+
+01_schema/002_create_indexes.sql -> Performans fihristleri ve indeks yapısı.
+
+01_schema/003_create_views.sql -> Sanal raporlama görünümleri.
+
+01_schema/004_create_functions.sql -> KDV ve formatlama fonksiyonları.
+
+01_schema/005_create_triggers.sql -> Otomasyon tetikleyicileri ve veri üretim prosedürü.
+
+02_seed/ -> İçerideki tüm başlangıç verilerinin ve 10.000 sahte test verisinin sisteme basılması (seed_orders.sql en son çalıştırılmalıdır).

@@ -1,0 +1,8 @@
+# Veritabanı Performans ve İndeks Raporu
+
+12. Gün kapsamında yapılan büyük veri performans testlerinde elde edilen EXPLAIN ANALYZE maliyet kıyaslamaları şu şekildedir:
+
+* **İndeksli Arama (Hızlı Rapor):** Arama tipi `Index lookup` olarak gerçekleşmiştir. Sadece ilgili satırlar taranmış ve veritabanı işlem maliyeti yarı yarıya optimize edilmiştir.
+* **İndekssiz Arama (Yavaş Rapor):** `IGNORE INDEX` komutu koşturulduğunda sistem `Table scan` (veya filtreli tam tarama) yapmak zorunda kalmış ve maliyet iki katına fırlamıştır.
+
+Bu bulgular, `idx_order_items_product_id` fihristinin sistemi ne kadar büyük bir yükten kurtardığının canlı kanıtıdır.
